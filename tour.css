@@ -2,7 +2,7 @@
 .tour-head{justify-content:space-between;gap:16px;margin-bottom:24px}
 .tour button{background:var(--panel);color:white;font:inherit;font-weight:600;border:1px solid #454d72;border-radius:12px;min-width:46px;min-height:46px;padding:6px 16px;cursor:pointer}
 .tour-controls button:not(#rotate){display:grid;place-items:center;padding:0;width:46px;height:46px}
-#prev svg{transform:scaleX(-1)}
+#prev svg,.preview-prev svg{transform:scaleX(-1)}
 .tour button:hover,.tour button[aria-current=true]{color:var(--cyan);border-color:var(--cyan);background:#163047}
 .tour :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .tour-view{position:relative;border:1px solid #40476e;border-radius:16px;background:var(--panel);box-shadow:0 12px 42px #04051c66}
@@ -38,3 +38,20 @@
 @media(max-width:900px){.tour-head{justify-content:center}.tour-head h2{width:100%;text-align:center}}
 @media(forced-colors:active){.tour-platform input:checked+span{outline:2px solid Highlight}}
 .tour-signup{display:flex;justify-content:center;margin-top:22px;text-align:center}
+
+html:has(.tour-preview[open]){overflow:hidden}
+.tour-preview{position:fixed;inset:0;margin:0;border:0;padding:8px;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;box-sizing:border-box;background:var(--bg);color:white}
+.tour-preview[open]{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;grid-template-rows:minmax(0,1fr) 48px;gap:8px;align-items:center;justify-items:center}
+.tour-preview img{grid-area:1/2;width:100%;height:100%;min-height:0;object-fit:contain}
+.tour-preview button{display:grid;place-items:center;padding:0;width:46px;height:46px}
+.preview-close{position:absolute;right:9px;top:9px}
+.preview-prev{grid-area:1/1}
+.preview-next{grid-area:1/3}
+.tour-preview span{grid-area:2/2;font-weight:600;color:var(--cyan);text-align:center}
+@media(max-width:700px) and (orientation:portrait){
+  .tour-preview[open]{grid-template-rows:48px minmax(0,1fr) 48px}
+  .tour-preview img{grid-area:2/1/3/-1}
+  .tour-preview span{grid-area:3/2}
+  .preview-prev{grid-area:3/1}
+  .preview-next{grid-area:3/3}
+}
