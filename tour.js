@@ -19,7 +19,6 @@ function updatePlatform() {
 platforms.addEventListener('change', event => {
   selected = event.target.value;
   updatePlatform();
-  paused = true;
   schedule();
 });
 phone.addEventListener('change', updatePlatform);
@@ -57,8 +56,8 @@ tour.onkeydown = e => {
   show(index + (e.key === 'ArrowRight' ? 1 : -1));
   if (view.contains(e.target)) slides[index].focus({preventScroll:true});
 };
-tour.onpointerenter = e => { hovering = e.pointerType === 'mouse'; schedule(); };
-tour.onpointerleave = () => { hovering = false; schedule(); };
+view.onpointerenter = e => { hovering = e.pointerType === 'mouse'; schedule(); };
+view.onpointerleave = () => { hovering = false; schedule(); };
 let start;
 view.ontouchstart = e => start = e.touches.length === 1 ? e.touches[0] : null;
 view.ontouchend = e => {

@@ -1,7 +1,8 @@
 .tour-head,.tour-controls:not([hidden]),.tour-nav:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .tour-head{justify-content:space-between;gap:16px;margin-bottom:24px}
 .tour button{background:var(--panel);color:white;font:inherit;font-weight:600;border:1px solid #454d72;border-radius:12px;min-width:46px;min-height:46px;padding:6px 16px;cursor:pointer}
-.tour-controls button:not(#rotate){font-size:1.4rem;line-height:1}
+.tour-controls button:not(#rotate){display:grid;place-items:center;padding:0;width:46px;height:46px}
+#prev svg{transform:scaleX(-1)}
 .tour button:hover,.tour button[aria-current=true]{color:var(--cyan);border-color:var(--cyan);background:#163047}
 .tour :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .tour-view{border:1px solid #40476e;border-radius:16px;background:var(--panel);box-shadow:0 12px 42px #04051c66}
