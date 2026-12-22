@@ -28,13 +28,20 @@ platforms.hidden = false;
 const tabs = [...tour.querySelectorAll('.tour-nav button')];
 const toggle = tour.querySelector('#rotate');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const slideDuration = 6500;
+const progress = view.querySelector('.tour-progress span');
+let countdown;
 let index = 0, timer, visible = false, hovering = false, focused = false, paused = reduced.matches;
 function schedule() {
   clearTimeout(timer);
+  countdown?.cancel();
   toggle.textContent = paused ? 'Play' : 'Pause';
   toggle.setAttribute('aria-label', toggle.textContent + ' slideshow');
-  if (!paused && visible && !hovering && !focused && !document.hidden)
-    timer = setTimeout(() => show(index + 1), 6500);
+  if (!paused && visible && !hovering && !focused && !document.hidden) {
+    timer = setTimeout(() => show(index + 1), slideDuration);
+    if (!reduced.matches)
+      countdown = progress?.animate?.([{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], slideDuration);
+  }
 }
 function show(n) {
   index = (n + slides.length) % slides.length;
