@@ -3,7 +3,6 @@ const view = tour.querySelector('.tour-view');
 const slides = [...view.querySelectorAll('a')];
 const phone = matchMedia(slides[0].querySelector('source').media);
 function updatePlatform() {
-  tour.querySelector('#preview-platform').textContent = phone.matches ? 'Android' : 'Windows';
   for (const slide of slides) {
     slide.href = phone.matches ? slide.querySelector('source').srcset : slide.querySelector('img').src;
   }

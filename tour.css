@@ -13,7 +13,10 @@
 @media(prefers-reduced-motion:no-preference){.tour-view a:not([hidden]){animation:tour-in .32s ease-out}@keyframes tour-in{from{opacity:.45}to{opacity:1}}}
 
 .tour-view picture{display:block;border-radius:inherit}
+.preview-android{display:none}
 @media (max-width: 768px), (pointer: coarse) and (max-height: 500px) and (max-width: 1000px){
+  .preview-android{display:inline}
+  .preview-windows{display:none}
   .tour-view{width:min(100%,360px,33svh);min-width:min(100%,220px);margin-inline:auto}
   .tour-head{justify-content:center;gap:12px 24px}
   .tour-note{max-width:370px;margin-inline:auto}
