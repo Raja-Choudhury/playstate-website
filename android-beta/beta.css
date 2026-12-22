@@ -1,0 +1,12 @@
+.signup{max-width:610px;padding:clamp(24px,6vw,74px) 0}
+.signup section{background:linear-gradient(145deg,#1b2044,var(--panel) 55%);border:1px solid #333b61;border-radius:24px;padding:clamp(20px,4vw,44px);overflow-wrap:anywhere}
+.signup h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:16px 0}
+.signup em,#status{color:var(--cyan);font-style:normal}
+.signup form{margin-top:26px}
+.signup label{font-weight:700;color:white}
+.signup .fine,#hint{font-size:.93rem;margin:5px 0 12px}
+.signup input[type=email],.signup button{box-sizing:border-box;width:100%;font:inherit;min-height:50px;border-radius:12px}
+.signup input[type=email]{background:var(--bg);color:white;border:1px solid #69769e;padding:12px}
+.signup button{border:none;cursor:pointer;margin-top:14px;font-weight:750}
+.signup button:disabled{opacity:.65;cursor:default}
+.signup :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
