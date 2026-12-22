@@ -10,3 +10,10 @@
 .signup button{border:none;cursor:pointer;margin-top:14px;font-weight:750}
 .signup button:disabled{opacity:.65;cursor:default}
 .signup :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.signup .beta-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 22px;background:var(--panel);border:1px solid #454d72;border-radius:16px}
+.beta-switch>*{display:grid;place-items:center;min-height:44px;padding:4px 6px;border-radius:12px;font-weight:650}
+.beta-switch a{color:var(--body)}
+.beta-switch a:hover{color:var(--cyan);background:#163047}
+.beta-switch [aria-current=page]{background:var(--cyan);color:var(--bg)}
+@media(forced-colors:active){.beta-switch [aria-current=page]{outline:2px solid Highlight}}
