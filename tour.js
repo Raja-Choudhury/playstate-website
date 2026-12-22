@@ -2,13 +2,30 @@ const tour = document.querySelector('.tour');
 const view = tour.querySelector('.tour-view');
 const slides = [...view.querySelectorAll('a')];
 const phone = matchMedia(slides[0].querySelector('source').media);
+const platforms = tour.querySelector('.tour-platform');
+const choices = [...platforms.querySelectorAll('input')];
+let selected = null;
 function updatePlatform() {
+  const platform = selected ?? (phone.matches ? 'android' : 'windows');
+  const android = platform === 'android';
+  tour.dataset.platform = platform;
+  for (const choice of choices) choice.checked = choice.value === platform;
   for (const slide of slides) {
-    slide.href = phone.matches ? slide.querySelector('source').srcset : slide.querySelector('img').src;
+    const source = slide.querySelector('source');
+    source.media = android ? 'all' : 'not all';
+    slide.href = android ? source.srcset : slide.querySelector('img').src;
   }
 }
+platforms.addEventListener('change', event => {
+  selected = event.target.value;
+  updatePlatform();
+  paused = true;
+  schedule();
+});
 phone.addEventListener('change', updatePlatform);
+window.addEventListener('pageshow', updatePlatform);
 updatePlatform();
+platforms.hidden = false;
 const tabs = [...tour.querySelectorAll('.tour-nav button')];
 const toggle = tour.querySelector('#rotate');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -35,7 +52,7 @@ tour.querySelector('#next').onclick = () => show(index + 1);
 toggle.onclick = () => { paused = !paused; schedule(); };
 tour.onfocusin = e => { if (e.target.matches(':focus-visible')) { paused = true; schedule(); } };
 tour.onkeydown = e => {
-  if (e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  if (platforms.contains(e.target) || e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
   e.preventDefault();
   show(index + (e.key === 'ArrowRight' ? 1 : -1));
   if (view.contains(e.target)) slides[index].focus({preventScroll:true});
