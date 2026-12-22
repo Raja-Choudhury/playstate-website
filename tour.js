@@ -28,16 +28,15 @@ platforms.hidden = false;
 const tabs = [...tour.querySelectorAll('.tour-nav button')];
 const toggle = tour.querySelector('#rotate');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let index = 0, timer, visible = false, hovering = false, paused = reduced.matches;
+let index = 0, timer, visible = false, hovering = false, focused = false, paused = reduced.matches;
 function schedule() {
   clearTimeout(timer);
   toggle.textContent = paused ? 'Play' : 'Pause';
   toggle.setAttribute('aria-label', toggle.textContent + ' slideshow');
-  if (!paused && visible && !hovering && !document.hidden)
-    timer = setTimeout(() => show(index + 1, false), 6500);
+  if (!paused && visible && !hovering && !focused && !document.hidden)
+    timer = setTimeout(() => show(index + 1), 6500);
 }
-function show(n, manual = true) {
-  if (manual) paused = true;
+function show(n) {
   index = (n + slides.length) % slides.length;
   slides.forEach((a,i) => {
     a.hidden = i !== index;
@@ -49,7 +48,9 @@ tabs.forEach((b,i) => b.onclick = () => show(i));
 tour.querySelector('#prev').onclick = () => show(index - 1);
 tour.querySelector('#next').onclick = () => show(index + 1);
 toggle.onclick = () => { paused = !paused; schedule(); };
-tour.onfocusin = e => { if (e.target.matches(':focus-visible')) { paused = true; schedule(); } };
+// Keep the focused screenshot link stable without changing the playback choice.
+view.onfocusin = () => { focused = true; schedule(); };
+view.onfocusout = () => { focused = false; schedule(); };
 tour.onkeydown = e => {
   if (platforms.contains(e.target) || e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
   e.preventDefault();
