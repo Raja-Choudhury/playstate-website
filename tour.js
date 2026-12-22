@@ -1,6 +1,15 @@
 const tour = document.querySelector('.tour');
 const view = tour.querySelector('.tour-view');
 const slides = [...view.querySelectorAll('a')];
+const phone = matchMedia(slides[0].querySelector('source').media);
+function updatePlatform() {
+  tour.querySelector('#preview-platform').textContent = phone.matches ? 'Android' : 'Windows';
+  for (const slide of slides) {
+    slide.href = phone.matches ? slide.querySelector('source').srcset : slide.querySelector('img').src;
+  }
+}
+phone.addEventListener('change', updatePlatform);
+updatePlatform();
 const tabs = [...tour.querySelectorAll('.tour-nav button')];
 const toggle = tour.querySelector('#rotate');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
