@@ -19,7 +19,7 @@ function updatePlatform() {
 platforms.addEventListener('change', event => {
   selected = event.target.value;
   updatePlatform();
-  schedule();
+  schedule(true);
 });
 phone.addEventListener('change', updatePlatform);
 window.addEventListener('pageshow', updatePlatform);
@@ -30,17 +30,26 @@ const toggle = tour.querySelector('#rotate');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const slideDuration = 6500;
 const progress = view.querySelector('.tour-progress span');
-let countdown;
+let countdown, startedAt, elapsed = 0;
 let index = 0, timer, visible = false, hovering = false, focused = false, paused = reduced.matches;
-function schedule() {
+function schedule(reset = false) {
+  const now = performance.now();
+  if (reset) elapsed = 0;
+  else if (startedAt !== undefined)
+    elapsed = Math.min(slideDuration, elapsed + now - startedAt);
+  startedAt = undefined;
   clearTimeout(timer);
   countdown?.cancel();
+  const transform = `scaleX(${elapsed / slideDuration})`;
+  if (progress) progress.style.transform = transform;
   toggle.textContent = paused ? 'Play' : 'Pause';
   toggle.setAttribute('aria-label', toggle.textContent + ' slideshow');
   if (!paused && visible && !hovering && !focused && !document.hidden) {
-    timer = setTimeout(() => show(index + 1), slideDuration);
+    const remaining = slideDuration - elapsed;
+    startedAt = now;
+    timer = setTimeout(() => show(index + 1), remaining);
     if (!reduced.matches)
-      countdown = progress?.animate?.([{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], slideDuration);
+      countdown = progress?.animate?.([{transform}, {transform:'scaleX(1)'}], remaining);
   }
 }
 function show(n) {
@@ -49,7 +58,7 @@ function show(n) {
     a.hidden = i !== index;
     tabs[i].setAttribute('aria-current', String(i === index));
   });
-  schedule();
+  schedule(true);
 }
 tabs.forEach((b,i) => b.onclick = () => show(i));
 tour.querySelector('#prev').onclick = () => show(index - 1);
@@ -77,7 +86,7 @@ view.ontouchend = e => {
   }
   start = null;
 };
-document.addEventListener('visibilitychange', schedule);
+document.addEventListener('visibilitychange', () => schedule());
 reduced.onchange = () => { if (reduced.matches) paused = true; schedule(); };
 tour.querySelector('.tour-controls').hidden = tour.querySelector('.tour-nav').hidden = false;
 schedule();
