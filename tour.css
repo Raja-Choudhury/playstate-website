@@ -33,3 +33,4 @@
 .tour-platform input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:900px){.tour-head{justify-content:center}.tour-head h2{width:100%;text-align:center}}
 @media(forced-colors:active){.tour-platform input:checked+span{outline:2px solid Highlight}}
+.tour-signup{display:flex;justify-content:center;margin-top:22px;text-align:center}
