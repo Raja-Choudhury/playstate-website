@@ -105,3 +105,5 @@ small{margin-right:5px;font-size:.77rem}
 }
 @media(max-width:400px){.bar nav{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 24px}.draft{font-size:.7rem}.art{width:58px}article .eyebrow{height:auto;padding-right:48px}}
 @media(forced-colors:active){em{color:CanvasText}}
+
+.platforms a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:white;text-decoration:none}.platforms a small{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}.platforms a:hover,.platforms a:focus-visible{color:var(--cyan)}
